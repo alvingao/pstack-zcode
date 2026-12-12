@@ -1,0 +1,43 @@
+{
+  "name": "@tanyun/pstack-zcode",
+  "version": "0.15.51-zcode.1",
+  "description": "poteto's pstack, ported to ZCode: rigorous agent workflows, 60 skills, 23 playbooks, and a per-session sticky mode.",
+  "type": "module",
+  "files": [
+    "skills",
+    "agents",
+    "commands",
+    "hooks",
+    "docs",
+    "automations",
+    "assets",
+    "LICENSE",
+    "NOTICE.md",
+    "README.md",
+    "README.zh.md"
+  ],
+  "keywords": [
+    "zcode",
+    "pstack",
+    "poteto-mode",
+    "agent-skills",
+    "workflow",
+    "engineering"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alvingao/pstack-zcode.git"
+  },
+  "homepage": "https://github.com/alvingao/pstack-zcode#readme",
+  "bugs": {
+    "url": "https://github.com/alvingao/pstack-zcode/issues"
+  },
+  "scripts": {
+    "check:skills": "node scripts/check-skills.js",
+    "check:adaptation": "node scripts/check-adaptation.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

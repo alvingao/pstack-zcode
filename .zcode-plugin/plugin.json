@@ -1,0 +1,28 @@
+{
+  "name": "pstack-zcode",
+  "version": "0.15.51-zcode.1",
+  "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence. Independent ZCode port of poteto's pstack.",
+  "description_i18n": {
+    "zh-CN": "poteto 的 pstack 的 ZCode 移植版：严谨、可并行的 agent 工作流，帮你写更少但更高质量的代码。"
+  },
+  "author": {
+    "name": "alvingao"
+  },
+  "homepage": "https://github.com/alvingao/pstack-zcode",
+  "repository": "https://github.com/alvingao/pstack-zcode",
+  "license": "MIT",
+  "keywords": [
+    "pstack",
+    "poteto-mode",
+    "workflow",
+    "principles",
+    "agent-style",
+    "subagents",
+    "unslop"
+  ],
+  "category": "developer-tools",
+  "skills": "skills",
+  "agents": "agents",
+  "commands": "commands",
+  "hooks": "hooks/hooks.json"
+}

@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/pstack-mode-reminder.sh\"",
+            "timeoutMs": 5000
+          }
+        ]
+      }
+    ]
+  }
+}
