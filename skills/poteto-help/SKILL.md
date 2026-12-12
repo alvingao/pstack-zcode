@@ -53,7 +53,7 @@ Whether `/poteto-mode` stays on depends on how the user starts it:
 
 - `/poteto-mode` on one message attaches the skill to that message. It fades as the chat moves on.
 - `/pstack-mode on` makes it sticky for this session. From then on, every new turn starts with a short reminder to apply `/poteto-mode`; the full skill stays in the history from the turn that loaded it. `/pstack-mode off` turns it off, and `/pstack-mode status` reports which state is active.
-- The toggle lives in `<workspace>/.zcode/pstack-mode.json`, so resume and fork preserve it.
+- The toggle is a per-session file at `<workspace>/.zcode/pstack-mode/<session-id>.json`, so other sessions in the same workspace are unaffected.
 
 Mid-chat, "new task" makes the mode match a fresh playbook. `/poteto-mode` already uses `poteto-agent` for the delegates its playbook steps spawn. To get the same style from a subagent of your own, spawn it with the `Agent` tool and `subagent_type: "poteto-agent"`.
 

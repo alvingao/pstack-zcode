@@ -4,8 +4,11 @@
 set -eu
 
 workspace="${ZCODE_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$PWD}}"
-state="$workspace/.zcode/pstack-mode.json"
+session="${ZCODE_SESSION_ID:-${CLAUDE_SESSION_ID:-}}"
+registry="$workspace/.zcode/pstack-mode"
+state="$registry/$session.json"
 
+[ -n "$session" ] || exit 0
 [ -f "$state" ] || exit 0
 mode="$(head -c 4096 "$state" | tr -d '\n' | sed -n 's/.*"mode"[[:space:]]*:[[:space:]]*"\([a-z]*\)".*/\1/p' | head -n 1)"
 [ "$mode" = "on" ] || exit 0

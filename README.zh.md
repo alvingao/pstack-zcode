@@ -20,7 +20,7 @@ pstack 由 **Lauren Tan（[poteto](https://x.com/poteto)）** 创建并维护，
 
 - **`/poteto-mode`** 附带 **23 个 playbook**：调查、修 bug、性能、hillclimb、运行时与调用链取证、功能开发、重构、原型、视觉一致性、编写技能、eval、babysit、shipping、autonomous run、autopilot-full、autopilot-stack、session pickup、pause safely、multi-phase plan、worktree 清理、开 PR。
 - **60 个技能**：如 `/how`、`/why`、`/teach`、`/architect`、`/arena`、`/swarm`、`/interrogate`、`/recall`、`/reflect`、`/tdd`、`/unslop`、`/technical-writing`；24 个 `principle-*` 原则技能；验证、形式化验证、状态图与评审类技能。
-- **`/pstack-mode on|off|status`**：替代 Cursor Custom Modes 的会话级粘滞模式。状态保存在 `<workspace>/.zcode/pstack-mode.json`；插件的 `UserPromptSubmit` 钩子每轮只追加一条简短提醒，不会重复注入完整技能。
+- **`/pstack-mode on|off|status`**：替代 Cursor Custom Modes 的会话级粘滞模式。状态按会话保存在 `<workspace>/.zcode/pstack-mode/<session-id>.json`；插件的 `UserPromptSubmit` 钩子在本会话文件为 on 时每轮只追加一条简短提醒，不会重复注入完整技能。
 - **两个代理定义**：`agents/poteto-agent.md` 与 `agents/comment-sicko.md`，以 `subagent_type: "poteto-agent"` / `"comment-sicko"` 调用。
 - **项目文档双语**。移植后的技能、playbook 与上游指南保持英文。
 
@@ -79,7 +79,7 @@ ZCode 的 `Agent` 工具不接受按调用传模型。委派默认运行在会�
 | 命令 | 作用 |
 | --- | --- |
 | `/poteto-mode <task>` | 按 playbook 跑一个任务 |
-| `/pstack-mode on\|off\|status` | 会话粘滞模式，跨 resume 与 fork 持久 |
+| `/pstack-mode on\|off\|status` | 会话粘滞模式，只对开启它的那个会话生效 |
 | `/setup-pstack` | 检查模型路由，需要时固定 agent 路由 |
 | `/poteto-help` | 把问题路由到合适的技能、playbook 或指南页 |
 | `/how`、`/why`、`/teach`、`/architect`、`/arena`、`/swarm`、`/interrogate`、`/recall`、`/reflect`、`/tdd`、`/unslop`、… | 各个技能；见 [`skills/`](skills/) |

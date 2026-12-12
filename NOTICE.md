@@ -25,8 +25,9 @@ ZCode, not an official Cursor, Z.ai, or ZCode project.
   `~/.zcode/agents/` or `<workspace>/.zcode/agents/` and add `model:` frontmatter to pin
   a route.
 - A per-session `/pstack-mode on|off|status` command that replaces Cursor Custom Modes.
-  The state lives in `<workspace>/.zcode/pstack-mode.json`; a plugin `UserPromptSubmit`
-  hook appends one short reminder per turn while it is on.
+  The state is a per-session file at `<workspace>/.zcode/pstack-mode/<session-id>.json`;
+  a plugin `UserPromptSubmit` hook appends one short reminder per turn while this
+  session's file says on.
 - The original Cursor plugin manifests (`plugin.json`, `.cursor-plugin/plugin.json`) are
   retained for traceability. ZCode ignores them and `npm` does not publish them.
 - Bilingual project documentation (English and Chinese). Ported skills stay English.

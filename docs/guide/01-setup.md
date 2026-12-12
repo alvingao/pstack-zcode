@@ -53,6 +53,6 @@ Pick something real but small, and describe it the way you'd describe it to a co
 
 Watch the todo list. Its first items are the matched playbook's steps copied in, the Feature playbook for this prompt.
 
-From here you can type normal follow-ups. To keep `/poteto-mode` on for the whole session, run `/pstack-mode on`. The state lives in `<workspace>/.zcode/pstack-mode.json`, and a hook appends a short reminder to every new turn, so poteto-mode applies on each one until you run `/pstack-mode off`; `/pstack-mode status` reports the state. `/poteto-mode` on one message attaches the skill to that message only, and it fades as the chat moves on.
+From here you can type normal follow-ups. To keep `/poteto-mode` on for the whole session, run `/pstack-mode on`. The state is a per-session file at `<workspace>/.zcode/pstack-mode/<session-id>.json`, and a hook appends a short reminder to every new turn, so poteto-mode applies on each one until you run `/pstack-mode off`; `/pstack-mode status` reports the state. Other sessions in the same workspace are unaffected. `/poteto-mode` on one message attaches the skill to that message only, and it fades as the chat moves on.
 
 Next: [Route work through `/poteto-mode`](./02-poteto-mode.md).

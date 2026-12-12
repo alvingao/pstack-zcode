@@ -20,7 +20,7 @@ If pstack helps you, star and support the [original project](https://github.com/
 
 - **`/poteto-mode`** with **23 playbooks**: investigation, bug fix, perf, hillclimb, runtime and trace forensics, feature, refactoring, prototype, visual parity, authoring a skill, eval, babysit, shipping, autonomous run, autopilot-full, autopilot-stack, session pickup, pause safely, multi-phase plan, worktree cleanup, and opening a PR.
 - **60 skills**: workflow skills such as `/how`, `/why`, `/teach`, `/architect`, `/arena`, `/swarm`, `/interrogate`, `/recall`, `/reflect`, `/tdd`, `/unslop`, `/technical-writing`; 24 `principle-*` skills; verification, formal verification, statechart, and review skills.
-- **`/pstack-mode on|off|status`**, a per-session sticky mode that replaces Cursor Custom Modes. The state lives in `<workspace>/.zcode/pstack-mode.json`; a plugin `UserPromptSubmit` hook appends one short reminder per turn, so the full skill is not re-injected.
+- **`/pstack-mode on|off|status`**, a per-session sticky mode that replaces Cursor Custom Modes. The state is a per-session file at `<workspace>/.zcode/pstack-mode/<session-id>.json`; a plugin `UserPromptSubmit` hook appends one short reminder per turn while this session's file says on, so the full skill is not re-injected.
 - **Two agent definitions** for delegates: `agents/poteto-agent.md` and `agents/comment-sicko.md`, spawnable as `subagent_type: "poteto-agent"` / `"comment-sicko"`.
 - **Bilingual project docs**. The ported skills, playbooks, and the upstream guide stay in English.
 
@@ -79,7 +79,7 @@ To pin a route per role, copy `agents/poteto-agent.md` (and `agents/comment-sick
 | Command | What it does |
 | --- | --- |
 | `/poteto-mode <task>` | Run one task under a playbook |
-| `/pstack-mode on\|off\|status` | Sticky mode for the session, durable across resume and fork |
+| `/pstack-mode on\|off\|status` | Sticky mode for the one session that turned it on |
 | `/setup-pstack` | Review model routing and pin agent routes if wanted |
 | `/poteto-help` | Route a question to the right skill, playbook, or guide page |
 | `/how`, `/why`, `/teach`, `/architect`, `/arena`, `/swarm`, `/interrogate`, `/recall`, `/reflect`, `/tdd`, `/unslop`, ... | The individual skills; see [`skills/`](skills/) |

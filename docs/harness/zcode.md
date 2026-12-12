@@ -85,7 +85,7 @@ When a step needs one of these, write one line, `Skipped on ZCode: <step>. <reas
 
 ## Sticky mode
 
-`/pstack-mode on` makes poteto-mode apply to every new turn in the session. The command writes the state to `<workspace>/.zcode/pstack-mode.json`; a plugin `UserPromptSubmit` hook reads it and, while it is on, appends one short reminder that points at the poteto-mode skill file. The full skill is not re-injected, so the mode costs one small message per turn. Resume and fork preserve the state because it lives in the workspace file.
+`/pstack-mode on` makes poteto-mode apply to every new turn in the session. The command writes the state to `<workspace>/.zcode/pstack-mode/<session-id>.json`; a plugin `UserPromptSubmit` hook reads that session's file and, while it says on, appends one short reminder that points at the poteto-mode skill file. The full skill is not re-injected, so the mode costs one small message per turn. The state is keyed by session id, so the mode does not leak into other sessions in the same workspace. A session file stays until `/pstack-mode off` deletes it.
 
 - `/pstack-mode on` turns it on.
 - `/pstack-mode off` turns it off.
