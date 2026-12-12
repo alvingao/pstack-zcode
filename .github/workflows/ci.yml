@@ -17,7 +17,7 @@ jobs:
         run: node scripts/check-skills.js
       - name: Adaptation audit
         run: node scripts/check-adaptation.js
-      - name: Plugin manifest
-        run: node -e "JSON.parse(require('fs').readFileSync('.zcode-plugin/plugin.json','utf8')); JSON.parse(require('fs').readFileSync('marketplace.json','utf8')); JSON.parse(require('fs').readFileSync('package.json','utf8')); console.log('ok: manifests parse')"
+      - name: Manifest agreement
+        run: node scripts/check-manifests.js
       - name: Package manifest
         run: npm pack --dry-run
