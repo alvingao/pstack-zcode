@@ -1,5 +1,7 @@
 # Steer with principle names
 
+> **ZCode note:** this is an upstream pstack guide page written for Cursor. On ZCode, map Cursor terms with [`docs/harness/zcode.md`](../harness/zcode.md); substitutions for this port are already applied below. Commands use `/name` without a prefix.
+
 pstack ships 24 principles as individual skills. `/poteto-mode` reads their index at the start of every multi-step task, applies the ones the task triggers, and names each applied principle in its reply along with the decision it changed.
 
 You don't invoke principles. You use their names to steer. Each name points at a complete rule the agent has already read, so one phrase redirects the work more precisely than a paragraph of instructions.

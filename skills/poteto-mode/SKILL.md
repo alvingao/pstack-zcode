@@ -17,14 +17,14 @@ The Principles section below grounds every trigger. In your reply, name each pri
 The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
-- Starting any agent, whether a Task subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `poteto-agent`.
+- Starting any agent, whether an `Agent` delegate or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder, which the skill loader prints. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `poteto-agent`.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
-- Before commit → `/deslop` from the `cursor-team-kit` plugin. Before review → **no-comments**.
-- Shipping UI / IDE / CLI → `control-ui` or `control-cli` from `cursor-team-kit`.
+- Before commit → **no-comments** when the diff adds or edits comments. Before review → **no-comments**.
+- Shipping UI, IDE, or CLI work → prove it on the real surface with **show-me-your-work**. For a web UI, the `browser-use` plugin drives the check when it is installed.
 - A number you measured → **benchmark-checklist**.
-- PR status → the **Babysit** playbook, not Cursor's built-in babysit skill. Landing a green stack → the **Shipping** playbook.
+- PR status → the **Babysit** playbook, not another installed babysit skill. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits.
 - Long or unattended work → **show-me-your-work**.
 
@@ -83,21 +83,23 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Use `subagent_type: "poteto-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
+**Use `subagent_type: "poteto-agent"` for any subagent you spawn directly inside a playbook step.** Start its prompt with `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder, the one the skill loader printed. The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
 
-**Defaults for every `Task` call.** `run_in_background: true`, agent mode (readonly strips MCP), file pointers not inlined context, and an explicit model per role, Project workers included. `/setup-pstack` writes `~/.cursor/rules/pstack-models.mdc`, whose per-role lines override the defaults below and the role models in the routed skills (`arena`, `swarm`, `interrogate`). A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `model` and spawn `generalPurpose`, because `poteto-agent` defaults to Opus 5.5. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`. If the rule has no `# defaults: 3` line, an older setup wrote it. Keep honoring its lines, and tell the user once per session to rerun `/setup-pstack`.
+**Defaults for every `Agent` call.** Pass `description`, `prompt`, and `subagent_type`; there are no other fields. Start independent delegations together in one assistant message, one call each. Every delegate runs in the background and its completion notice arrives as a new turn, so end the turn instead of polling. File pointers, not inlined context.
 
-- Code, prose, and judgment: `claude-opus-5-5-xhigh-fast`.
-- Trivial mechanical edits: `claude-opus-5-5-high-fast`.
-- Diverse review and design panels: one runner each on `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, and `gemini-4-neon-xhigh`.
+**Model routes.** An `Agent` call has no `model` field. A delegate's model comes from its agent definition, and this plugin pins none, so every delegate runs on the session model. To pin a route, copy `agents/poteto-agent.md` from `<pstack-root>` into `~/.zcode/agents/` for every workspace or `<workspace>/.zcode/agents/` for this project, then set its `model:` and `thoughtLevel:` frontmatter to a route `ListModels` reports. A same-named definition shadows the plugin's, and the pin applies to new sessions. `/setup-pstack` does this for you.
 
-**Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two Opus 5.5 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
+**Match the effort to the job.** Keep code, prose, and judgment at high effort and exploration and trivial mechanical edits at low. Say so in the brief, or pin it in `thoughtLevel:` when the role is pinned. Verification matches the effort of the code it checks. A route the provider rejects is a reportable error, not something to retry blindly; report it and continue on the session model.
 
-**Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The `/setup-pstack` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Opus 5.5 always runs its `-fast` slug. Verification always runs on the `swarm workers` model, `claude-opus-5-5-high-fast` by default. A Gemini seat runs at `gemini-4-neon-xhigh` unless its line names another level. If the Task tool rejects a slug, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid slug of the same family, then omit `model`. Say so.
+Panels (`arena`, `swarm`, `interrogate`) that upstream spreads across vendors run on the session model here. The briefs still differ, so verdicts stay independent, but say that vendor diversity is reduced.
 
-You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
+**Read-only delegates.** Use `subagent_type: "Explore"`, the read-only search agent. Say in the prompt that the brief is read-only, and check `git status` afterward. A delegate that must edit runs `general-purpose` or `poteto-agent`.
 
-**Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
+**Worktrees instead of cloud agents.** There are no cloud agents. When a worker needs isolation, run `git worktree add <path> <ref>` with `Bash`, tell the child in its prompt to work inside `<path>` with absolute paths, and remove the worktree when the run ends. Never let two writers share one checkout.
+
+You own every subagent's work. Review the diff and write your own summary. A second opinion is the same brief on a delegate pinned to another model.
+
+**Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an active subagent with `SendMessage` to its agent id only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs. A finished child spawns fresh.
 
 ## Writing the reply
 
